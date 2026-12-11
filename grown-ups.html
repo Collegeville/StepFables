@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>StepFables? BalanceKids? UndoFables? For grown-ups</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fables-core/kids/kids.css">
+  <script src="fables-core/fables.js" defer></script>
+  <script src="fables-core/kids/players.js" defer></script>
+  <style>
+    :root { color-scheme: light dark; --ink: light-dark(#1f2a37, #e6ede9); --bg: light-dark(#f7fbfa, #14201e); --soft: light-dark(#55625e, #b6c6c1); --accent: light-dark(#2f6f6a, #7fd1c6); --line: light-dark(#cfe0dc, #2f4541); }
+    body { margin: 0 auto; max-width: 720px; padding: 24px 20px 48px; font: 17px/1.55 ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+    h1 { margin: 0 0 4px; color: var(--accent); }
+    h2 { margin-top: 32px; padding-top: 12px; border-top: 2px solid var(--line); }
+    a { color: var(--accent); }
+    dt { font-weight: 700; margin-top: 14px; }
+    dd { margin: 4px 0 0; }
+    .eq { font-weight: 700; white-space: nowrap; }
+    .lab { padding: 10px 14px; border-radius: 12px; background: light-dark(#eef6f4, #1c2d2a); }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .players-box { margin-top: 8px; }
+    .players-box .kids-note { text-align: left; }
+    footer { margin-top: 40px; color: var(--soft); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <p><a href="./">← Back to the game</a></p>
+  <h1>For grown-ups</h1>
+  <p class="lab">This is a <b>Fables Lab</b> experiment, a first try at a new game idea, with working names <b>StepFables</b>, <b>BalanceKids</b> and <b>UndoFables</b>. Its puzzles may change or reset. If you were invited to try it, the <b>Give feedback</b> button at the end of a round helps you write a short message to the person who invited you.</p>
+  <p>It is for older kids, about 10 to 13 (grades 5 to 7), and anyone catching up. Many students around sixth and seventh grade know each algebra move but lose track of the order, or slip a sign partway through. Here a child solves one equation at a time with a robot friend, <b>one move at a time</b>, on a balance: what do we undo first, what's left, what's next. A star comes with every puzzle played, right or wrong. Results are practice, not a grade.</p>
+
+  <h2>How a puzzle goes</h2>
+  <p>The equation sits on a balance: the left side on one pan, the right side on the other (as x-boxes and counters while the numbers are small). At each step the robot asks what to undo, and the child taps one of three or four moves. A right move brings the next, simpler line of a worked solution. A wrong move gets "Let's look again" and one short line saying what went wrong, then one more try; after that the robot shows the move and goes on. Last, the child picks what x is, and the robot puts it back into the first equation to check that both sides come out equal. The child never types a number.</p>
+
+  <h2>The four undo moves, and why the order reverses</h2>
+  <p>Take away undoes add, add undoes take away, divide undoes times, and multiply undoes divide, always done to <b>both</b> sides so the balance stays level. In <span class="eq">3x + 4 = 19</span> the x was first multiplied by 3, then 4 was added. Undoing goes in reverse order, like taking off shoes before socks: first take away 4 (<span class="eq">3x = 15</span>), then divide by 3 (<span class="eq">x = 5</span>). <i>Last thing done, first thing undone.</i></p>
+
+  <h2>The named mistakes</h2>
+  <p>Every wrong move a child can tap is a real mistake people make, and the robot names it:</p>
+  <dl>
+    <dt>Changing only one side</dt><dd>"Take away 4 from the left side only" on <span class="eq">x + 4 = 9</span>. The balance tips: we changed only one side.</dd>
+    <dt>A sign slip</dt><dd>"Add 8 to both sides" on <span class="eq">x + 8 = 12</span>: to undo + 8, take away 8. Or dividing <span class="eq">−2x = 8</span> by 2 instead of −2, which leaves −x.</dd>
+    <dt>The wrong undo</dt><dd>"Take away 4 from both sides" on <span class="eq">4x = 28</span>: taking away doesn't undo times 4; dividing does.</dd>
+    <dt>Undoing in the wrong order</dt><dd>"Divide both sides by 3" first on <span class="eq">3x + 4 = 19</span>: still balanced, but it makes fractions. Undo the + 4 first.</dd>
+    <dt>Multiplying out only the first term</dt><dd><span class="eq">2(x + 4) = 18</span> written as <span class="eq">2x + 4 = 18</span>: the 2 multiplies both x and 4.</dd>
+    <dt>Moving a term across without changing its sign</dt><dd><span class="eq">3x + 5 = x + 13</span> written as <span class="eq">4x + 5 = 13</span>. Taking away x from both sides gives <span class="eq">2x + 5 = 13</span>.</dd>
+  </dl>
+
+  <h2>The seven kinds</h2>
+  <p>The Lab set plays two of each, in this order. When the game leaves the Lab, they become the days of the week, easiest on Monday.</p>
+  <table>
+    <thead><tr><th>Kind</th><th>Example</th><th>Common Core</th></tr></thead>
+    <tbody>
+      <tr><td>One step, adding or taking away</td><td class="eq">x + 7 = 12</td><td>6.EE.B.7</td></tr>
+      <tr><td>One step, multiplying or dividing</td><td class="eq">4x = 28, x ÷ 3 = 5</td><td>6.EE.B.7</td></tr>
+      <tr><td>Two steps</td><td class="eq">3x + 4 = 19</td><td>7.EE.B.4a</td></tr>
+      <tr><td>Two steps with a minus</td><td class="eq">5x − 8 = 12, −2x + 3 = 11</td><td>7.EE.B.4a</td></tr>
+      <tr><td>Brackets first</td><td class="eq">2(x + 4) = 18</td><td>7.EE.B.4a</td></tr>
+      <tr><td>x on both sides</td><td class="eq">3x + 5 = x + 13</td><td>8.EE.C.7 (a stretch)</td></tr>
+      <tr><td>Spot the slip: the robot's own worked solution has one wrong line; tap it, then pick what it should say</td><td>mixed</td><td>mixed</td></tr>
+    </tbody>
+  </table>
+  <p>Answers are whole numbers, up to 20 in the first three kinds. Negative answers first appear with "Two steps with a minus." No fractions in answers.</p>
+
+  <h2>Extra practice on one kind</h2>
+  <p>After any puzzle, <b>More like this</b> opens Unlimited on that kind; at the end of the round, a button for each kind does the same. In Unlimited, the <b>Level</b> choice is the kind. Two-step equations are the usual place to practice most.</p>
+
+  <h2>Ready for more?</h2>
+  <p>A student who is comfortable with "Brackets first" and "x on both sides" is ready for <a href="https://collegeville.github.io/BalanceFables/">BalanceFables</a>, the Fables algebra game for high school, which asks for the final answer.</p>
+
+  <h2>How the puzzles are made and checked</h2>
+  <p>A program picks each answer first and builds the equation from it, so every answer is a whole number. A second, separate program solves every line again with exact fractions, checks that every right move keeps the balance and gives the next line, and that every wrong move really does what its explanation says. Every puzzle, with every move and explanation, is listed in <code>review.html</code> in the game's <a href="https://github.com/Collegeville/StepFables">repository</a> (spoilers, so it isn't on the game's site).</p>
+
+  <h2>Players on this device</h2>
+  <p>Each child picks a picture on the game's first screen, so brothers and sisters keep their own stars on a shared tablet. No names are needed; you can add a nickname below. The same players appear in every Young Learners game on this device. Here you can change a player's picture, color or nickname, remove a player, or save everyone's progress to a file. Reading aloud starts on for a player set to Early reader.</p>
+  <div class="fables players-box" id="players"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      FablesKids.players.manage(document.getElementById('players'), { gameId: 'lab-steps', gameName: 'StepFables' });
+    });
+  </script>
+
+  <h2>Privacy</h2>
+  <p>Nothing is sent anywhere. Progress is kept only in this browser, on this device. The list of players (a picture, a color, a level and an optional nickname) is kept the same way. There are no accounts, no ads, no trackers and no fonts loaded from other sites. The game never uses a microphone or camera. Reading aloud uses the voice built into the browser. Give feedback only writes a message; it leaves the device only if you share it yourself.</p>
+
+  <h2>Found a problem?</h2>
+  <p>If an answer or an explanation looks wrong, please <a href="https://github.com/Collegeville/StepFables/issues/new">report it on GitHub</a>. Each puzzle's answer screen also has a "Report a problem" link that fills in the puzzle's number.</p>
+
+  <footer>© 2026 Michael A. Heroux. Code under <a href="https://opensource.org/license/mit">MIT</a>, content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+</body>
+</html>

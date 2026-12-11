@@ -1,0 +1,32 @@
+/* StepFables: the balance, the worked lines, the moves. The shared kids styles
+   (fables-core/kids/kids.css) do the rest. © 2026 Michael A. Heroux. MIT License. */
+
+/* One level for everyone: the kids bar keeps the player's badge and Reading aloud, not the level. */
+.kids-bar .kids-level-name { display: none; }
+
+.step-balance { width: min(100%, 420px); margin: 0 auto 6px; color: var(--kid-ink); }
+.step-balance svg { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .step-balance.tipped svg { animation: step-wobble 500ms ease-out; }
+  @keyframes step-wobble { 30% { transform: rotate(-1.5deg); } 60% { transform: rotate(1deg); } }
+}
+
+/* The working: one line per move, the move in small type beside it */
+.step-lines { list-style: none; margin: 4px auto 14px; padding: 0; max-width: 460px; display: grid; gap: 6px; }
+.step-lines li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; padding: 6px 10px; border-radius: 14px; background: var(--kid-card); border: 2px solid transparent; }
+.step-eq { font: 700 clamp(1.25rem, 4.5vw, 1.55rem)/1.2 var(--kid-font); letter-spacing: 0.01em; }
+.step-move { font: 600 0.95rem/1.2 var(--kid-font); opacity: 0.75; }
+.step-move::before { content: '→ '; }
+.step-check { border-color: var(--kid-yes) !important; }
+.step-check span:last-child { font: 600 1.05rem/1.35 var(--kid-font); }
+.step-slip { border-color: #e0544f !important; }
+.step-tap li { padding: 0; background: none; }
+.step-tap .step-given { padding: 6px 10px; }
+.step-line { width: 100%; min-height: 60px; font-size: clamp(1.25rem, 4.5vw, 1.55rem) !important; }
+.step-bad { margin: 0 auto 10px; max-width: 460px; padding: 8px 12px; border-radius: 14px; background: var(--kid-soft); font: 600 1.05rem/1.35 var(--kid-font); text-align: center; }
+
+.step-moves .kids-answer { justify-content: flex-start; text-align: left; min-height: 64px; }
+.step-numbers .kids-answer { font-size: clamp(1.3rem, 5vw, 1.6rem); }
+
+.step-more p { margin: 14px 0 6px; font-weight: 700; }
+.step-more-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
